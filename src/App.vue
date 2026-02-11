@@ -26,10 +26,6 @@ function openWs() {
   const address = wsAddress.value.startsWith('ws') ? wsAddress.value :`ws://${ wsAddress.value }`;
   console.log(address);
   ws = new WebSocket(address);
-  ws.addEventListener('open', console.log);
-  ws.addEventListener('error', console.log);
-  ws.addEventListener('close', console.log);
-  ws.addEventListener('message', console.log);
   ws.onopen = () => connected.value = true;
   ws.onclose = () => connected.value = false;
   ws.onerror = e => wsError.value = e;
@@ -48,7 +44,6 @@ function openWs() {
       <button @click="openScanner">扫码</button>
     </div>
   </div>
-  <Scanner />
 </template>
 
 <style scoped>
